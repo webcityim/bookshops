@@ -179,7 +179,7 @@
           :schema $ quote respo.dom/DomElement
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (nil? build-errors)
+            if (js-nullish? build-errors)
               do (remove-watch! *query :changes) (render-app!)
                 add-watch! *query :changes $ fn (s p) (render-app!)
               , &unit
