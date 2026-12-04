@@ -21,7 +21,7 @@ Add your items of bookshops and create PR.
 
 ### Develop
 
-Use Calcit and `@calcit/procs` 0.53.0 with Node 24 and Yarn 4.18.0.
+Use Calcit and `@calcit/procs` 0.58.2 with Node 24 and Yarn 4.18.0.
 
 If you want to submit code, please read this first:
 
