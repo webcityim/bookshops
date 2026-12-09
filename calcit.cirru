@@ -35,7 +35,7 @@
                     :style $ merge ui/input $ {} (:width |100%)
                     :on-input $ fn (e d!)
                       hint-fn $ Fn respo.schema/RespoEvent
-                        Fn app.schema/Action (-> Unit) (:features :io :state)
+                        Fn schema/Action (-> Unit) (:features :io :state)
                         -> Unit
                         :features :io :state
                       d! $ schema/Action :set-query $ event-value e
