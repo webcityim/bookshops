@@ -34,7 +34,7 @@
                   input $ {} (:value query) (:placeholder "|Search name / city / station")
                     :style $ merge ui/input $ {} (:width |100%)
                     :on-input $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn schema/Action (-> Unit) (:features :io :state)
                         -> Unit
                         :features :io :state
@@ -43,7 +43,6 @@
                   {} $ :style $ merge ui/expand
                     {} $ :overflow :auto
                   map-indexed filtered $ fn (idx shop)
-                    hint-fn $ Fn Number (Map Tag String) (-> respo.schema/ChildPair)
                     respo.core/keyed-component idx $ comp-shop shop
           :examples $ []
           :schema $ quote $ Fn String (-> respo.schema/Component)
@@ -167,13 +166,11 @@
             match action $
               :set-query text
               reset! *query text
-            , &unit
+            render-app!
           :examples $ []
-          :schema $ quote $ Fn schema/Action (-> Unit) (:features :state)
+          :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (println "|Bookshops started.") (render-app!)
-            add-watch! *query :changes $ fn (s p) (render-app!)
-            , &unit
+          :code $ quote $ defn main! () (println "|Bookshops started.") (render-app!) &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'mount-target $ %{} 'CodeEntry (:doc |)
@@ -183,10 +180,7 @@
           :schema $ quote respo.dom/DomElement
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-nullish? build-errors)
-              do (remove-watch! *query :changes) (render-app!)
-                add-watch! *query :changes $ fn (s p) (render-app!)
-              , &unit
+            if (js-nullish? build-errors) (render-app!) &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'render-app! $ %{} 'CodeEntry (:doc |)
