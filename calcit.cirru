@@ -3,14 +3,13 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/
       :type-slots $ {} $ :dispatch-op 'app.schema/Action
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (query)
             let
                 filtered $ filter data/bookshops $ fn (shop)
@@ -44,9 +43,8 @@
                     {} $ :overflow :auto
                   map-indexed filtered $ fn (idx shop)
                     respo.core/keyed-component idx $ comp-shop shop
-          :examples $ []
           :schema $ quote $ Fn String (-> respo.schema/Component)
-        'comp-shop $ %{} 'CodeEntry (:doc |)
+        'comp-shop $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-shop (shop)
             div
               {} $ :style $ merge ui/row-parted
@@ -61,18 +59,16 @@
                   , "| · "
                     .unwrap-or (get shop :station) |
                     , "| · " $ .unwrap-or (get shop :place) |
-          :examples $ []
           :schema $ quote $ Fn (Map Tag String) (-> respo.schema/Component)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require (respo-ui.core :as ui)
-            respo.core :refer $ defcomp div span input <> event-value
-            respo.comp.space :refer $ =<
-            app.schema :as schema
-            app.data :as data
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require (respo-ui.core :as ui)
+          respo.core :refer $ defcomp div span input <> event-value
+          respo.comp.space :refer $ =<
+          app.schema :as schema
+          app.data :as data
     'app.data $ %{} 'FileEntry
       :defs $ {} $ 'bookshops
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ def bookshops
             []
               {} (:name "|大隐书局") (:city "|上海") (:station "|江湾体育场") (:place "|江湾体育场")
@@ -151,58 +147,49 @@
               {} (:name "|西西弗") (:city "|福州") (:station |) (:place "|福州万象城")
               {} (:name "|金华书城") (:city "|金华") (:station |) (:place "|八一北街")
               {} (:name "|购书中心") (:city "|金华") (:station |) (:place "|八一南街")
-          :examples $ []
           :schema $ quote $ List (Map Tag String)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.data
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.data
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*query $ %{} 'CodeEntry (:doc |)
+        '*query $ %{} 'CodeEntry
           :code $ quote $ defref *query |
-          :examples $ []
           :schema $ quote $ Ref String
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (action)
             match action $
               :set-query text
               reset! *query text
             render-app!
-          :examples $ []
           :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (println "|Bookshops started.") (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ def mount-target
             .unwrap $ query-selector |.app
-          :examples $ []
           :schema $ quote respo.dom/DomElement
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors) (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with! mount-target
               fn () $ comp-container @*query
               , dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with!
-            respo.ffi.browser :refer $ query-selector
-            app.comp.container :refer $ comp-container
-            app.schema :as schema
-            |./calcit.build-errors :default build-errors
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with!
+          respo.ffi.browser :refer $ query-selector
+          app.comp.container :refer $ comp-container
+          app.schema :as schema
+          |./calcit.build-errors :default build-errors
     'app.schema $ %{} 'FileEntry
       :defs $ {} $ 'Action
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defenum Action (:set-query String)
-          :examples $ []
           :schema $ quote EnumDef
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
